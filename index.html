@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>🏆 Lomba Kemerdekaan</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🏆</span>
+        <span class="logo-text">LOMBA<br><span class="logo-sub">KEMERDEKAAN</span></span>
+      </div>
+      <div class="category-toggle">
+        <button class="cat-btn active" data-cat="futsal" id="btnFutsal">⚽ Futsal</button>
+        <button class="cat-btn" data-cat="basket" id="btnBasket">🏀 Basket</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="app-main">
+
+    <!-- PAGE: TIM -->
+    <section class="page active" id="pageTim">
+      <div class="page-title">Manajemen Tim</div>
+
+      <div class="card">
+        <div class="card-label">Tambah Tim Baru</div>
+        <div class="input-row">
+          <input type="text" id="inputNamaTim" class="inp" placeholder="Nama tim..." maxlength="30" />
+          <button class="btn-primary" id="btnTambahTim">+ Tambah</button>
+        </div>
+      </div>
+
+      <div class="list-wrap" id="listTim">
+        <!-- Tim cards injected here -->
+      </div>
+    </section>
+
+    <!-- PAGE: PERTANDINGAN -->
+    <section class="page" id="pagePertandingan">
+      <div class="page-title">Pertandingan</div>
+
+      <div class="card">
+        <div class="card-label">Buat Pertandingan Baru</div>
+        <select class="inp" id="selectTimA">
+          <option value="">— Pilih Tim A —</option>
+        </select>
+        <div class="vs-label">VS</div>
+        <select class="inp" id="selectTimB">
+          <option value="">— Pilih Tim B —</option>
+        </select>
+        <input type="text" id="inputFase" class="inp" placeholder="Fase (misal: Semifinal, Final...)" maxlength="30" />
+        <button class="btn-primary full" id="btnBuatMatch">Buat Pertandingan</button>
+      </div>
+
+      <div class="list-wrap" id="listPertandingan">
+        <!-- Match cards injected here -->
+      </div>
+    </section>
+
+    <!-- PAGE: SCOREBOARD -->
+    <section class="page" id="pageScoreboard">
+      <div class="page-title" id="scoreboardFase">— Pilih pertandingan —</div>
+
+      <div class="scoreboard-card" id="scoreboardCard">
+        <div class="sb-no-match">Belum ada pertandingan aktif.<br>Pilih dari tab Pertandingan.</div>
+      </div>
+    </section>
+
+    <!-- PAGE: RIWAYAT -->
+    <section class="page" id="pageRiwayat">
+      <div class="page-title">Riwayat Pertandingan</div>
+
+      <!-- Import / Export -->
+      <div class="card io-card">
+        <div class="card-label">💾 Import / Export Data</div>
+        <div class="io-row">
+          <button class="btn-secondary" id="btnExport">⬆ Export JSON</button>
+          <label class="btn-secondary" for="inputImport">⬇ Import JSON</label>
+          <input type="file" id="inputImport" accept=".json" style="display:none" />
+        </div>
+        <div class="io-hint">Export untuk backup data, Import untuk restore atau pindah device.</div>
+      </div>
+
+      <div class="list-wrap" id="listRiwayat">
+        <!-- History cards injected here -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-page="pageTim">
+      <span class="nav-icon">👥</span>
+      <span class="nav-label">Tim</span>
+    </button>
+    <button class="nav-btn" data-page="pagePertandingan">
+      <span class="nav-icon">📋</span>
+      <span class="nav-label">Tanding</span>
+    </button>
+    <button class="nav-btn" data-page="pageScoreboard">
+      <span class="nav-icon">🧮</span>
+      <span class="nav-label">Skor</span>
+    </button>
+    <button class="nav-btn" data-page="pageRiwayat">
+      <span class="nav-icon">📜</span>
+      <span class="nav-label">Riwayat</span>
+    </button>
+  </nav>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+          </html>
